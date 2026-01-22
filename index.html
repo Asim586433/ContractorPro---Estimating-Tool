@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContractorPro | Estimating Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #1abc9c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gray: #95a5a6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Panels */
+        .panel {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .panel-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .input-with-icon input {
+            padding-left: 45px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: #f0f8ff;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Estimates List */
+        .estimates-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .estimate-item {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .estimate-item:hover {
+            border-color: var(--secondary);
+            background-color: #f8fafc;
+        }
+
+        .estimate-item.active {
+            border-color: var(--secondary);
+            background-color: #e8f4fc;
+        }
+
+        .estimate-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .estimate-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Summary */
+        .price-summary {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8fafc, #e8f4fc);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+
+        .recommended-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .price-range {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .price-min, .price-max {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius);
+        }
+
+        .price-min {
+            background-color: rgba(243, 156, 18, 0.1);
+            border: 1px solid rgba(243, 156, 18, 0.3);
+            color: #d68910;
+        }
+
+        .price-max {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+            color: #27ae60;
+        }
+
+        /* Calculation Breakdown */
+        .calculation-breakdown {
+            margin-top: 20px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Comparison Scenarios */
+        .scenario-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .scenario-box {
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .scenario-box:hover {
+            border-color: var(--secondary);
+        }
+
+        .scenario-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .scenario-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .scenario-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .scenario-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-calculator"></i>
+                    <span>ContractorPro</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" id="nav-estimates"><i class="fas fa-file-invoice-dollar"></i> Estimates</a></li>
+                        <li><a href="#" id="nav-new"><i class="fas fa-plus-circle"></i> New Estimate</a></li>
+                        <li><a href="#" id="nav-scenarios"><i class="fas fa-chart-line"></i> Compare Scenarios</a></li>
+                        <li><a href="#" id="nav-logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </nav>
+                <div class="user-section">
+                    <div class="user-avatar" id="user-avatar">JS</div>
+                    <span id="username">John Smith</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="login-screen" class="login-screen">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2>ContractorPro Estimator</h2>
+                    <p>Sign in to access your estimates</p>
+                </div>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="you@example.com" value="demo@contractorpro.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Enter your password" value="demo123">
+                    </div>
+                </div>
+                <button id="login-btn" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <p style="text-align: center; margin-top: 20px; color: var(--gray); font-size: 0.9rem;">
+                    Demo account credentials pre-filled
+                </p>
+            </div>
+        </div>
+
+        <!-- Estimates Dashboard (Initially Hidden) -->
+        <div id="dashboard" class="hidden">
+            <div class="main-content">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- Estimate Form -->
+                    <div class="panel" id="estimate-form-panel">
+                        <div class="panel-header">
+                            <div class="panel-title" id="form-title">Create New Estimate</div>
+                            <div>
+                                <button id="save-estimate" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Save Estimate
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="estimate-name">Estimate Name</label>
+                            <input type="text" id="estimate-name" placeholder="Kitchen Remodel - Smith Residence">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="client-name">Client Name</label>
+                            <input type="text" id="client-name" placeholder="John & Sarah Smith">
+                        </div>
+                        
+                        <h3 style="margin: 25px 0 15px 0; color: var(--primary);">Cost Inputs</h3>
+                        
+                        <div class="form-group">
+                            <label for="labor-cost">Labor Cost ($)</label>
+                            <input type="number" id="labor-cost" placeholder="0.00" min="0" step="0.01" value="4500">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="material-cost">Materials Cost ($)</label>
+                            <input type="number" id="material-cost" placeholder="0.00" min="0" step="0.01" value="6200">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="overhead-percent">Overhead Percentage (%)</label>
+                            <input type="number" id="overhead-percent" placeholder="15" min="0" max="100" step="0.1" value="18">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profit-percent">Profit Margin (%)</label>
+                            <input type="number" id="profit-percent" placeholder="20" min="0" max="100" step="0.1" value="22">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="risk-factor">Project Risk Factor</label>
+                            <select id="risk-factor">
+                                <option value="1.05">Low (5% buffer)</option>
+                                <option value="1.10" selected>Medium (10% buffer)</option>
+                                <option value="1.15">High (15% buffer)</option>
+                                <option value="1.20">Very High (20% buffer)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Summary -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Price Calculation</div>
+                        </div>
+                        
+                        <div class="price-summary">
+                            <p>Recommended Price</p>
+                            <div class="recommended-price" id="recommended-price">$15,842.40</div>
+                            <p>Safe Price Range</p>
+                            <div class="price-range">
+                                <div class="price-min">
+                                    <div>Minimum</div>
+                                    <div id="min-price">$14,258.16</div>
+                                </div>
+                                <div class="price-max">
+                                    <div>Maximum</div>
+                                    <div id="max-price">$17,426.64</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="calculation-breakdown">
+                            <div class="breakdown-item">
+                                <span>Labor + Materials</span>
+                                <span id="base-cost">$10,700.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Overhead (<span id="overhead-display">18%</span>)</span>
+                                <span id="overhead-cost">$1,926.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Subtotal</span>
+                                <span id="subtotal">$12,626.00</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Profit (<span id="profit-display">22%</span>)</span>
+                                <span id="profit-amount">$2,777.72</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Risk Buffer (<span id="risk-display">10%</span>)</span>
+                                <span id="risk-amount">$438.68</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Recommended Price</span>
+                                <span id="final-price">$15,842.40</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Saved Estimates -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Saved Estimates</div>
+                            <button id="new-estimate" class="btn btn-outline">
+                                <i class="fas fa-plus"></i> New
+                            </button>
+                        </div>
+                        
+                        <div class="estimates-list" id="estimates-list">
+                            <!-- Estimates will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Comparison Scenarios -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Comparison Scenarios</div>
+                        </div>
+                        
+                        <div class="scenario-container">
+                            <div class="scenario-box">
+                                <div class="scenario-title">Cost-Plus Pricing</div>
+                                <div class="scenario-price" id="scenario1-price">$15,842</div>
+                                <div class="scenario-desc">
+                                    Standard pricing with full overhead and profit applied.
+                                </div>
+                            </div>
+                            <div class="scenario-box">
+                                <div class="scenario-title">Competitive Pricing</div>
+                                <div class="scenario-price" id="scenario2-price">$14,500</div>
+                                <div class="scenario-desc">
+                                    Reduced profit margin (15%) for competitive bids.
+                                </div>
+                            </div>
+                            <div class="scenario-box">
+                                <div class="scenario-title">Premium Service</div>
+                                <div class="scenario-price" id="scenario3-price">$17,200</div>
+                                <div class="scenario-desc">
+                                    Added value pricing with enhanced service package.
+                                </div>
+                            </div>
+                            <div class="scenario-box">
+                                <div class="scenario-title">Quick Turnaround</div>
+                                <div class="scenario-price" id="scenario4-price">$16,500</div>
+                                <div class="scenario-desc">
+                                    Expedited schedule with rush fee included.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        const state = {
+            currentUser: null,
+            estimates: [],
+            currentEstimateId: null,
+            isLoggedIn: false
+        };
+
+        // DOM Elements
+        const loginScreen = document.getElementById('login-screen');
+        const dashboard = document.getElementById('dashboard');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('nav-logout');
+        const saveEstimateBtn = document.getElementById('save-estimate');
+        const newEstimateBtn = document.getElementById('new-estimate');
+        const estimatesList = document.getElementById('estimates-list');
+        const formTitle = document.getElementById('form-title');
+        
+        // Form Inputs
+        const estimateNameInput = document.getElementById('estimate-name');
+        const clientNameInput = document.getElementById('client-name');
+        const laborCostInput = document.getElementById('labor-cost');
+        const materialCostInput = document.getElementById('material-cost');
+        const overheadPercentInput = document.getElementById('overhead-percent');
+        const profitPercentInput = document.getElementById('profit-percent');
+        const riskFactorInput = document.getElementById('risk-factor');
+        
+        // Display Elements
+        const recommendedPriceEl = document.getElementById('recommended-price');
+        const minPriceEl = document.getElementById('min-price');
+        const maxPriceEl = document.getElementById('max-price');
+        const baseCostEl = document.getElementById('base-cost');
+        const overheadDisplayEl = document.getElementById('overhead-display');
+        const overheadCostEl = document.getElementById('overhead-cost');
+        const subtotalEl = document.getElementById('subtotal');
+        const profitDisplayEl = document.getElementById('profit-display');
+        const profitAmountEl = document.getElementById('profit-amount');
+        const riskDisplayEl = document.getElementById('risk-display');
+        const riskAmountEl = document.getElementById('risk-amount');
+        const finalPriceEl = document.getElementById('final-price');
+        
+        // Scenario price displays
+        const scenario1PriceEl = document.getElementById('scenario1-price');
+        const scenario2PriceEl = document.getElementById('scenario2-price');
+        const scenario3PriceEl = document.getElementById('scenario3-price');
+        const scenario4PriceEl = document.getElementById('scenario4-price');
+
+        // Navigation
+        const navEstimates = document.getElementById('nav-estimates');
+        const navNew = document.getElementById('nav-new');
+        const navScenarios = document.getElementById('nav-scenarios');
+
+        // Initialize the app
+        function init() {
+            // Check if user is already logged in (from localStorage)
+            const savedUser = localStorage.getItem('estimatorUser');
+            if (savedUser) {
+                state.currentUser = JSON.parse(savedUser);
+                state.isLoggedIn = true;
+                showDashboard();
+                loadEstimates();
+            }
+            
+            // Set up event listeners
+            loginBtn.addEventListener('click', handleLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            saveEstimateBtn.addEventListener('click', saveEstimate);
+            newEstimateBtn.addEventListener('click', createNewEstimate);
+            
+            // Navigation events
+            navEstimates.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Already on estimates page
+            });
+            
+            navNew.addEventListener('click', (e) => {
+                e.preventDefault();
+                createNewEstimate();
+            });
+            
+            navScenarios.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Scenarios are already visible
+            });
+            
+            // Calculate on input change
+            const inputs = [laborCostInput, materialCostInput, overheadPercentInput, profitPercentInput, riskFactorInput];
+            inputs.forEach(input => {
+                input.addEventListener('input', calculatePricing);
+            });
+            
+            // Load sample estimates if none exist
+            if (state.estimates.length === 0 && state.isLoggedIn) {
+                loadSampleEstimates();
+            }
+            
+            // Calculate initial pricing
+            calculatePricing();
+        }
+
+        // Login handler
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // For demo purposes, accept any non-empty credentials
+            state.currentUser = {
+                name: email.split('@')[0],
+                email: email,
+                initials: email.substring(0, 2).toUpperCase()
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('estimatorUser', JSON.stringify(state.currentUser));
+            
+            state.isLoggedIn = true;
+            showDashboard();
+            loadEstimates();
+            
+            // Update user display
+            document.getElementById('username').textContent = state.currentUser.name;
+            document.getElementById('user-avatar').textContent = state.currentUser.initials;
+        }
+
+        // Logout handler
+        function handleLogout() {
+            state.isLoggedIn = false;
+            state.currentUser = null;
+            localStorage.removeItem('estimatorUser');
+            showLogin();
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            loginScreen.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+        }
+
+        // Show login screen
+        function showLogin() {
+            loginScreen.classList.remove('hidden');
+            dashboard.classList.add('hidden');
+        }
+
+        // Load estimates from localStorage
+        function loadEstimates() {
+            const savedEstimates = localStorage.getItem('estimatorEstimates');
+            if (savedEstimates) {
+                state.estimates = JSON.parse(savedEstimates);
+            }
+            renderEstimatesList();
+        }
+
+        // Save estimates to localStorage
+        function saveEstimatesToStorage() {
+            localStorage.setItem('estimatorEstimates', JSON.stringify(state.estimates));
+        }
+
+        // Load sample estimates for demo
+        function loadSampleEstimates() {
+            const sampleEstimates = [
+                {
+                    id: '1',
+                    name: 'Kitchen Remodel - Smith Residence',
+                    client: 'John & Sarah Smith',
+                    labor: 4500,
+                    materials: 6200,
+                    overhead: 18,
+                    profit: 22,
+                    risk: 1.10,
+                    date: '2023-10-15',
+                    total: 15842.40
+                },
+                {
+                    id: '2',
+                    name: 'Bathroom Renovation',
+                    client: 'Michael Johnson',
+                    labor: 3200,
+                    materials: 4800,
+                    overhead: 18,
+                    profit: 20,
+                    risk: 1.05,
+                    date: '2023-10-10',
+                    total: 10836.00
+                },
+                {
+                    id: '3',
+                    name: 'Deck Construction',
+                    client: 'Robert Davis',
+                    labor: 5800,
+                    materials: 7200,
+                    overhead: 20,
+                    profit: 25,
+                    risk: 1.15,
+                    date: '2023-10-05',
+                    total: 19837.50
+                },
+                {
+                    id: '4',
+                    name: 'Roof Replacement',
+                    client: 'Thompson Family',
+                    labor: 8500,
+                    materials: 11200,
+                    overhead: 15,
+                    profit: 18,
+                    risk: 1.10,
+                    date: '2023-09-28',
+                    total: 26019.60
+                }
+            ];
+            
+            state.estimates = sampleEstimates;
+            saveEstimatesToStorage();
+        }
+
+        // Render estimates list
+        function renderEstimatesList() {
+            estimatesList.innerHTML = '';
+            
+            if (state.estimates.length === 0) {
+                estimatesList.innerHTML = '<p style="text-align: center; color: var(--gray); padding: 20px;">No estimates yet. Create your first one!</p>';
+                return;
+            }
+            
+            // Sort estimates by date (newest first)
+            const sortedEstimates = [...state.estimates].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            sortedEstimates.forEach(estimate => {
+                const estimateItem = document.createElement('div');
+                estimateItem.className = 'estimate-item';
+                if (state.currentEstimateId === estimate.id) {
+                    estimateItem.classList.add('active');
+                }
+                
+                estimateItem.innerHTML = `
+                    <div class="estimate-name">${estimate.name}</div>
+                    <div class="estimate-meta">
+                        <span>${estimate.client}</span>
+                        <span>$${estimate.total.toLocaleString('en-US', {minimumFractionDigits: 2})}</span>
+                    </div>
+                    <div class="estimate-meta">
+                        <span>${estimate.date}</span>
+                        <span><i class="fas fa-edit"></i></span>
+                    </div>
+                `;
+                
+                estimateItem.addEventListener('click', () => {
+                    loadEstimate(estimate.id);
+                });
+                
+                estimatesList.appendChild(estimateItem);
+            });
+        }
+
+        // Load an estimate into the form
+        function loadEstimate(estimateId) {
+            const estimate = state.estimates.find(e => e.id === estimateId);
+            if (!estimate) return;
+            
+            state.currentEstimateId = estimateId;
+            
+            // Fill form with estimate data
+            estimateNameInput.value = estimate.name;
+            clientNameInput.value = estimate.client;
+            laborCostInput.value = estimate.labor;
+            materialCostInput.value = estimate.materials;
+            overheadPercentInput.value = estimate.overhead;
+            profitPercentInput.input = estimate.profit;
+            profitPercentInput.value = estimate.profit;
+            riskFactorInput.value = estimate.risk;
+            
+            // Update form title
+            formTitle.textContent = 'Edit Estimate';
+            
+            // Recalculate pricing
+            calculatePricing();
+            
+            // Update estimates list to show active item
+            renderEstimatesList();
+        }
+
+        // Create a new estimate
+        function createNewEstimate() {
+            state.currentEstimateId = null;
+            
+            // Reset form
+            estimateNameInput.value = '';
+            clientNameInput.value = '';
+            laborCostInput.value = '4500';
+            materialCostInput.value = '6200';
+            overheadPercentInput.value = '18';
+            profitPercentInput.value = '22';
+            riskFactorInput.value = '1.10';
+            
+            // Update form title
+            formTitle.textContent = 'Create New Estimate';
+            
+            // Recalculate pricing
+            calculatePricing();
+            
+            // Update estimates list to remove active item
+            renderEstimatesList();
+        }
+
+        // Save estimate
+        function saveEstimate() {
+            // Validate form
+            if (!estimateNameInput.value.trim()) {
+                alert('Please enter an estimate name');
+                estimateNameInput.focus();
+                return;
+            }
+            
+            // Get values from form
+            const labor = parseFloat(laborCostInput.value) || 0;
+            const materials = parseFloat(materialCostInput.value) || 0;
+            const overhead = parseFloat(overheadPercentInput.value) || 0;
+            const profit = parseFloat(profitPercentInput.value) || 0;
+            const risk = parseFloat(riskFactorInput.value) || 1.0;
+            
+            // Calculate total (same as in calculatePricing function)
+            const baseCost = labor + materials;
+            const overheadAmount = baseCost * (overhead / 100);
+            const subtotal = baseCost + overheadAmount;
+            const profitAmount = subtotal * (profit / 100);
+            const riskAmount = (subtotal + profitAmount) * (risk - 1);
+            const total = subtotal + profitAmount + riskAmount;
+            
+            // Create estimate object
+            const estimate = {
+                id: state.currentEstimateId || Date.now().toString(),
+                name: estimateNameInput.value.trim(),
+                client: clientNameInput.value.trim(),
+                labor: labor,
+                materials: materials,
+                overhead: overhead,
+                profit: profit,
+                risk: risk,
+                date: new Date().toISOString().split('T')[0],
+                total: total
+            };
+            
+            // Update or add estimate
+            if (state.currentEstimateId) {
+                // Update existing estimate
+                const index = state.estimates.findIndex(e => e.id === state.currentEstimateId);
+                if (index !== -1) {
+                    state.estimates[index] = estimate;
+                }
+            } else {
+                // Add new estimate
+                state.estimates.push(estimate);
+                state.currentEstimateId = estimate.id;
+            }
+            
+            // Save to localStorage
+            saveEstimatesToStorage();
+            
+            // Update UI
+            renderEstimatesList();
+            
+            // Show success message
+            alert(`Estimate "${estimate.name}" saved successfully!`);
+        }
+
+        // Calculate pricing based on inputs
+        function calculatePricing() {
+            // Get values from form
+            const labor = parseFloat(laborCostInput.value) || 0;
+            const materials = parseFloat(materialCostInput.value) || 0;
+            const overhead = parseFloat(overheadPercentInput.value) || 0;
+            const profit = parseFloat(profitPercentInput.value) || 0;
+            const risk = parseFloat(riskFactorInput.value) || 1.0;
+            
+            // Calculate base cost (labor + materials)
+            const baseCost = labor + materials;
+            
+            // Calculate overhead
+            const overheadAmount = baseCost * (overhead / 100);
+            
+            // Calculate subtotal
+            const subtotal = baseCost + overheadAmount;
+            
+            // Calculate profit
+            const profitAmount = subtotal * (profit / 100);
+            
+            // Calculate risk buffer (risk factor - 1)
+            const riskAmount = (subtotal + profitAmount) * (risk - 1);
+            
+            // Calculate final price
+            const finalPrice = subtotal + profitAmount + riskAmount;
+            
+            // Calculate safe price range (+/- 10% of final price)
+            const minPrice = finalPrice * 0.9;
+            const maxPrice = finalPrice * 1.1;
+            
+            // Update display
+            baseCostEl.textContent = `$${baseCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            overheadDisplayEl.textContent = `${overhead}%`;
+            overheadCostEl.textContent = `$${overheadAmount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            subtotalEl.textContent = `$${subtotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            profitDisplayEl.textContent = `${profit}%`;
+            profitAmountEl.textContent = `$${profitAmount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            
+            // Calculate risk percentage for display
+            const riskPercent = ((risk - 1) * 100).toFixed(0);
+            riskDisplayEl.textContent = `${riskPercent}%`;
+            riskAmountEl.textContent = `$${riskAmount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            
+            finalPriceEl.textContent = `$${finalPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            recommendedPriceEl.textContent = `$${finalPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            minPriceEl.textContent = `$${minPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            maxPriceEl.textContent = `$${maxPrice.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            
+            // Update scenario prices
+            scenario1PriceEl.textContent = `$${Math.round(finalPrice).toLocaleString('en-US')}`;
+            scenario2PriceEl.textContent = `$${Math.round(finalPrice * 0.915).toLocaleString('en-US')}`;
+            scenario3PriceEl.textContent = `$${Math.round(finalPrice * 1.085).toLocaleString('en-US')}`;
+            scenario4PriceEl.textContent = `$${Math.round(finalPrice * 1.04).toLocaleString('en-US')}`;
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
